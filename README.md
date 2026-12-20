@@ -192,6 +192,37 @@ diff <(pdftotext assets/fulltext/<id>.pdf -) <(pdftotext <downloaded>.pdf -)
 
 Replace the local copy only when the text differs.
 
+One file is deliberately not a byte copy of its HAL deposit: `hal-00933541.pdf` (Travail et
+Emploi, 1995). The deposit is an 8.1 MB scan at 600 dpi with no text layer, and Google Scholar
+indexes neither image-only PDFs nor files above 5 MB. The local copy keeps the HAL cover page,
+reduces the 18 scanned pages to 300 dpi and adds an invisible OCR text layer (Tesseract, French).
+It weighs 3.5 MB. The size check above will always flag it. Do not replace it with the HAL file.
+
+## What Google Scholar requires
+
+Source: https://scholar.google.com/intl/us/scholar/inclusion.html, read on 2026-12-20.
+`tools/render-static.js` prints a warning for the first three points.
+
+- The `citation_*` tags of a page count only if they give the title, the year and the full name
+  of at least the first author. Initials do not count, hence `tools/author-names.json`.
+- A PDF above 5 MB is not indexed. `hal-01088233.pdf` (Octarès, 2014) weighs 25.8 MB because of
+  its photographs. Re-encoding them as JPEG without resampling still leaves 8.7 MB.
+- A page with neither an abstract nor a full text is bare bibliographic data and is not included.
+  `book-1` and `pre-1` are in that case until an abstract is added to `publicationAbstracts`.
+- A PDF needs searchable text. All 79 have it since the OCR of `hal-00933541.pdf`.
+- The guidelines state that `citation_pdf_url` "must refer to a file in the same subdirectory as
+  the HTML abstract". Here the pages are under `p/` and the PDFs under `assets/fulltext/`. This
+  has been left as it is, for two reasons. Moving the PDFs would break their existing addresses,
+  which GitHub Pages cannot redirect. DSpace, which the same guidelines recommend, serves its
+  record pages under `/handle/` and its PDFs under `/bitstream/`, so the rule is unlikely to be
+  applied to the letter. If Scholar still attaches no PDF to these pages after several months,
+  the change to try is to copy each PDF next to its page during the build.
+- The guidelines offer no tag to choose which version of a work Scholar shows as the primary
+  one. In Scholar, `site:jens-thoemmes.com` lists only the works for which this site is the
+  primary version, so an empty result does not prove that nothing is indexed.
+- Indexing problems on one's own site can be reported to scholar-support@google.com, with
+  example URLs.
+
 ## Rights
 
 The mirrored PDFs are HAL deposits. Depositing in an open archive does not by itself license

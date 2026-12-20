@@ -296,6 +296,28 @@ if (sitemap.includes(MAP_BEGIN)) {
 }
 fs.writeFileSync(MAP, sitemap, 'utf8');
 
+// Conditions under which Google Scholar ignores a page or its PDF. See "What Google Scholar
+// requires" in the README. Checked here because each of them is invisible in a browser.
+const SCHOLAR_MAX_BYTES = 5 * 1024 * 1024;
+const warnings = [];
+all.forEach(pub => {
+  const slug = pageSlug(pub);
+  if (!fullNames[pub.id]) {
+    warnings.push(`${slug}: no entry in tools/author-names.json, so citation_author carries initials and Scholar disregards the meta tags`);
+  }
+  if (!publicationAbstracts[pub.id] && !pub.fullText) {
+    warnings.push(`${slug}: neither abstract nor full text, so the page shows bibliographic data only`);
+  }
+  if (pub.fullText && !/^https?:/.test(pub.fullText)) {
+    const file = path.join(ROOT, pub.fullText);
+    if (!fs.existsSync(file)) {
+      warnings.push(`${slug}: ${pub.fullText} does not exist`);
+    } else if (fs.statSync(file).size > SCHOLAR_MAX_BYTES) {
+      warnings.push(`${slug}: ${pub.fullText} is ${(fs.statSync(file).size / 1048576).toFixed(1)} MB, above Scholar's 5 MB limit`);
+    }
+  }
+});
+
 const withFullText = all.filter(p => p.fullText).length;
 const withDoi = all.filter(p => p.doi && p.doiResolves !== false && !p.url.includes('ssrn.com')).length;
 console.log(`Wrote ${all.length} publication cards into index.html as static HTML.`);
@@ -303,3 +325,7 @@ console.log(`  full-text links: ${withFullText}`);
 console.log(`  DOI links:       ${withDoi}`);
 console.log(`Wrote ${all.length} pages under p/ and listed them in sitemap.xml.`);
 console.log('Re-run this after any change to publicationsData.');
+if (warnings.length) {
+  console.log(`\nGoogle Scholar: ${warnings.length} page(s) need attention.`);
+  warnings.forEach(w => console.log(`  ${w}`));
+}
