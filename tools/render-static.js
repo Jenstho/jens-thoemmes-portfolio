@@ -46,10 +46,10 @@ if (start === -1 || end === -1) {
   process.exit(1);
 }
 const {
-  translations, publicationsData, publicationAbstracts, recordLabel, publishedLink, doiAttribute, cardExtrasHtml, versionNote,
+  translations, publicationsData, publicationAbstracts, recordLabel, publishedLink, doiAttribute, doiHtml, cardExtrasHtml, versionNote,
   pageSlug, formatReference, bibtexEntry, risEntry, citationKey, parseAuthors, parseEditors, splitVolume
 } = new Function(scripts.slice(start, end) + `; return {
-  translations, publicationsData, publicationAbstracts, recordLabel, publishedLink, doiAttribute, cardExtrasHtml, versionNote,
+  translations, publicationsData, publicationAbstracts, recordLabel, publishedLink, doiAttribute, doiHtml, cardExtrasHtml, versionNote,
   pageSlug, formatReference, bibtexEntry, risEntry, citationKey, parseAuthors, parseEditors, splitVolume
 };`)();
 
@@ -76,6 +76,7 @@ const meta = pub => {
   add(pub.location, pub.location);
   add(pub.pages, pub.pages);
   add(pub.volume, `Vol. ${pub.volume}`);
+  if (pub.doi) bits.push('<span>•</span>', doiHtml(pub));
   return bits.join('\n            ');
 };
 
@@ -245,7 +246,7 @@ ${jsonLd(pub)}
   <main>
     <h1>${esc(pub.title)}</h1>
     <p class="authors">${esc(pub.authors)}</p>
-    <p class="source" lang="en">${esc([typeLabel(pub), pub.year, sourceLine(pub)].filter(Boolean).join(' · '))}</p>
+    <p class="source" lang="en">${esc([typeLabel(pub), pub.year, sourceLine(pub)].filter(Boolean).join(' · '))}${pub.doi ? ` · ${doiHtml(pub)}` : ''}</p>
     <div class="actions" lang="en">
 ${[
     published && `      <a class="primary" href="${esc(published)}"${doiAttribute(pub, published)} rel="noopener">${esc(t.viewPublished)}</a>`,
