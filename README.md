@@ -41,11 +41,15 @@ static numbers in the markup and meta tags are only fallbacks for crawlers.
 Fields used per entry:
 
 - `url`: the HAL record. The archive of record.
-- `fullText`: local path under `assets/fulltext/`. Renders the primary "Full text (PDF)" button.
+- `fullText`: local path under `assets/fulltext/`. Renders the "Full text (PDF)" button, second in
+  the row, or first and highlighted when the entry has no published version to link to.
 - `url`, when it is not a HAL address: the button is labelled by target ("View on SSRN",
   "View PDF", otherwise "Publisher's page"). See `recordLabel()`.
-- `doi`: bare DOI. Renders a "Published version" button linking to `https://doi.org/<doi>`,
-  and is exported in BibTeX.
+- `doi`: bare DOI. Renders the "Published version" button, first in the row and highlighted,
+  linking to `https://doi.org/<doi>`, and is exported in BibTeX. The CNRS browser extension
+  Click & Read finds publications by their DOI, so an entry without one gets no button from it.
+- `publishedUrl`: address of the published version when there is no DOI or the DOI is broken.
+  Takes precedence over `doi` for the button only. See `publishedLink()`.
 - `fullTextPages`: `"published"` when the self-hosted PDF carries the page numbers of the
   published version, `"differ"` when it is an author manuscript with its own numbering. The
   card then says so under the buttons, because a reader quoting a page needs to know. Leave it
@@ -53,7 +57,7 @@ Fields used per entry:
   HAL's own declaration of the file type is not a substitute: `halshs-05091388` is declared a
   publisher file and is a manuscript. Check the printed numbers in the PDF.
 - `doiResolves: false`: suppresses the button for a DOI that is registered but whose publisher
-  target is broken. The DOI stays in the BibTeX export.
+  target is broken. The DOI stays in the BibTeX export. `publishedUrl` can supply a working link.
 
 ## One page per publication
 
