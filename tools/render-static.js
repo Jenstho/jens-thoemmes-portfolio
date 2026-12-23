@@ -46,10 +46,10 @@ if (start === -1 || end === -1) {
   process.exit(1);
 }
 const {
-  translations, publicationsData, publicationAbstracts, recordLabel, publishedLink, cardExtrasHtml, versionNote,
+  translations, publicationsData, publicationAbstracts, recordLabel, publishedLink, doiAttribute, cardExtrasHtml, versionNote,
   pageSlug, formatReference, bibtexEntry, risEntry, citationKey, parseAuthors, parseEditors, splitVolume
 } = new Function(scripts.slice(start, end) + `; return {
-  translations, publicationsData, publicationAbstracts, recordLabel, publishedLink, cardExtrasHtml, versionNote,
+  translations, publicationsData, publicationAbstracts, recordLabel, publishedLink, doiAttribute, cardExtrasHtml, versionNote,
   pageSlug, formatReference, bibtexEntry, risEntry, citationKey, parseAuthors, parseEditors, splitVolume
 };`)();
 
@@ -90,7 +90,7 @@ ${pub.authors ? `        <div class="publication-authors">${esc(pub.authors)}</d
 ${pub.editors ? `        <div style="margin-top: 0.5rem; font-style: italic; color: var(--text-tertiary); font-size: 0.875rem;">Edited by: ${esc(pub.editors)}</div>\n` : ''}${pub.tags && pub.tags.length ? `        <div style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
 ${pub.tags.map(tag => `          <span class="publication-tag">${esc(tag)}</span>`).join('\n')}
         </div>\n` : ''}        <div class="publication-actions">
-${publishedLink(pub) ? `          <a href="${esc(publishedLink(pub))}" target="_blank" rel="noopener noreferrer" class="action-button action-button-primary">${esc(t.viewPublished)}</a>\n` : ''}${pub.fullText ? `          <a href="${esc(pub.fullText)}" target="_blank" rel="noopener noreferrer" class="action-button${publishedLink(pub) ? '' : ' action-button-primary'}">${esc(t.viewFullText)}</a>\n` : ''}${pub.url ? `          <a href="${esc(pub.url)}" target="_blank" rel="noopener noreferrer" class="action-button">${esc(recordLabel(pub, t))}</a>\n` : ''}        </div>
+${publishedLink(pub) ? `          <a href="${esc(publishedLink(pub))}"${doiAttribute(pub, publishedLink(pub))} target="_blank" rel="noopener noreferrer" class="action-button action-button-primary">${esc(t.viewPublished)}</a>\n` : ''}${pub.fullText ? `          <a href="${esc(pub.fullText)}" target="_blank" rel="noopener noreferrer" class="action-button${publishedLink(pub) ? '' : ' action-button-primary'}">${esc(t.viewFullText)}</a>\n` : ''}${pub.publisherPage ? `          <a href="${esc(pub.publisherPage)}" target="_blank" rel="noopener noreferrer" class="action-button">${esc(t.viewPublisher)}</a>\n` : ''}${pub.url ? `          <a href="${esc(pub.url)}"${doiAttribute(pub, pub.url)} target="_blank" rel="noopener noreferrer" class="action-button">${esc(recordLabel(pub, t))}</a>\n` : ''}        </div>
         ${cardExtrasHtml(pub, t)}
       </div>`;
 
@@ -248,9 +248,10 @@ ${jsonLd(pub)}
     <p class="source" lang="en">${esc([typeLabel(pub), pub.year, sourceLine(pub)].filter(Boolean).join(' · '))}</p>
     <div class="actions" lang="en">
 ${[
-    published && `      <a class="primary" href="${esc(published)}" rel="noopener">${esc(t.viewPublished)}</a>`,
+    published && `      <a class="primary" href="${esc(published)}"${doiAttribute(pub, published)} rel="noopener">${esc(t.viewPublished)}</a>`,
     pub.fullText && `      <a${published ? '' : ' class="primary"'} href="/${esc(pub.fullText)}">${esc(t.viewFullText)}</a>`,
-    pub.url && `      <a href="${esc(pub.url)}" rel="noopener">${esc(recordLabel(pub, t))}</a>`
+    pub.publisherPage && `      <a href="${esc(pub.publisherPage)}" rel="noopener">${esc(t.viewPublisher)}</a>`,
+    pub.url && `      <a href="${esc(pub.url)}"${doiAttribute(pub, pub.url)} rel="noopener">${esc(recordLabel(pub, t))}</a>`
   ].filter(Boolean).join('\n')}
     </div>
     ${versionNote(pub, t).replace('class="fulltext-version"', 'class="note" lang="en"')}

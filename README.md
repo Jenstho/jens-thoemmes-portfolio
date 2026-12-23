@@ -47,9 +47,12 @@ Fields used per entry:
   "View PDF", otherwise "Publisher's page"). See `recordLabel()`.
 - `doi`: bare DOI. Renders the "Published version" button, first in the row and highlighted,
   linking to `https://doi.org/<doi>`, and is exported in BibTeX. The CNRS browser extension
-  Click & Read finds publications by their DOI, so an entry without one gets no button from it.
+  Click & Read finds publications by their DOI, so an entry without one gets no button from it. It reads the DOI from the link
+  address, or from the `data-doi` attribute that `doiAttribute()` adds where the address has none.
 - `publishedUrl`: address of the published version when there is no DOI or the DOI is broken.
   Takes precedence over `doi` for the button only. See `publishedLink()`.
+- `publisherPage`: catalogue or sales page of the book, where the text cannot be read. Renders a
+  secondary "Publisher's page" button after the PDF, so that a shop page never comes first.
 - `fullTextPages`: `"published"` when the self-hosted PDF carries the page numbers of the
   published version, `"differ"` when it is an author manuscript with its own numbering. The
   card then says so under the buttons, because a reader quoting a page needs to know. Leave it
