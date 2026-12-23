@@ -76,6 +76,9 @@
     .actions a.primary { background: var(--primary); border-color: var(--primary); color: var(--bg); font-weight: 600; }
     .box { background: var(--panel); border-radius: 6px; padding: 0.75rem 1rem; overflow-wrap: anywhere; }
     pre.box { font-size: 0.8rem; white-space: pre-wrap; margin-top: 0.75rem; }
+    .doi-read { display: inline-block; background: #15803d; color: #ffffff; font-weight: 600; padding: 0 0.7rem;
+      margin-left: 0.35rem; border-radius: 999px; }
+    a:has(clickandread-btn) .doi-read { display: none; }
     .themes { margin-top: 0.5rem; font-size: 0.9rem; }
     footer { color: var(--muted); font-size: 0.85rem; padding-bottom: 2.5rem; margin-top: 2.5rem; }
   </style>
@@ -88,7 +91,7 @@
   <main>
     <h1>La capitalisation du temps de travail</h1>
     <p class="authors">Giotto, T., &amp; Thoemmes, J.</p>
-    <p class="source" lang="en">Journal Article · 2016 · Cahiers de recherche sociologique, (59-60) · pp. 113-134 · <span class="publication-doi">DOI: <a href="https://doi.org/10.7202/1036789ar" target="_blank" rel="noopener noreferrer">10.7202/1036789ar</a></span></p>
+    <p class="source" lang="en">Journal Article · 2016 · Cahiers de recherche sociologique, (59-60) · pp. 113-134 · <span class="publication-doi">DOI: <a href="https://doi.org/10.7202/1036789ar" target="_blank" rel="noopener noreferrer">10.7202/1036789ar <span class="doi-read">Read</span></a></span></p>
     <div class="actions" lang="en">
       <a class="primary" href="https://doi.org/10.7202/1036789ar" rel="noopener">Published version</a>
       <a href="/assets/fulltext/hal-01350600.pdf">Full text (PDF)</a>

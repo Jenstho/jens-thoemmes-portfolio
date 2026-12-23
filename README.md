@@ -49,8 +49,9 @@ Fields used per entry:
   linking to `https://doi.org/<doi>`, and is exported in BibTeX. The CNRS browser extension
   Click & Read finds publications by their DOI, so an entry without one gets no button from it. It reads the DOI from the link
   address, or from the `data-doi` attribute that `doiAttribute()` adds where the address has none.
-  The DOI is also written out in the line under the authors (`doiHtml()`), where the extension
-  shows its green button.
+- `doiOpensText: true`: the DOI opens the work itself, with its text in open access. Only then is it
+  written out in the line under the authors, with a green "Read" button (`doiHtml()`). Leave it
+  unset for a paywall, a whole volume, an issue page or a broken target.
 - `publishedUrl`: address of the published version when there is no DOI or the DOI is broken.
   Takes precedence over `doi` for the button only. See `publishedLink()`.
 - `publisherPage`: catalogue or sales page of the book, where the text cannot be read. Renders a

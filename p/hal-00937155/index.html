@@ -82,6 +82,9 @@
     .actions a.primary { background: var(--primary); border-color: var(--primary); color: var(--bg); font-weight: 600; }
     .box { background: var(--panel); border-radius: 6px; padding: 0.75rem 1rem; overflow-wrap: anywhere; }
     pre.box { font-size: 0.8rem; white-space: pre-wrap; margin-top: 0.75rem; }
+    .doi-read { display: inline-block; background: #15803d; color: #ffffff; font-weight: 600; padding: 0 0.7rem;
+      margin-left: 0.35rem; border-radius: 999px; }
+    a:has(clickandread-btn) .doi-read { display: none; }
     .themes { margin-top: 0.5rem; font-size: 0.9rem; }
     footer { color: var(--muted); font-size: 0.85rem; padding-bottom: 2.5rem; margin-top: 2.5rem; }
   </style>
@@ -94,7 +97,7 @@
   <main>
     <h1>La négociation du temps de travail: l'emploi en jeu</h1>
     <p class="authors">Morin, M.-L., de Terssac, G., &amp; Thoemmes, J.</p>
-    <p class="source" lang="en">Journal Article · 1998 · Sociologie du Travail, 40(2) · pp. 191-207 · <span class="publication-doi">DOI: <a href="https://doi.org/10.3406/sotra.1998.1327" target="_blank" rel="noopener noreferrer">10.3406/sotra.1998.1327</a></span></p>
+    <p class="source" lang="en">Journal Article · 1998 · Sociologie du Travail, 40(2) · pp. 191-207 · <span class="publication-doi">DOI: <a href="https://doi.org/10.3406/sotra.1998.1327" target="_blank" rel="noopener noreferrer">10.3406/sotra.1998.1327 <span class="doi-read">Read</span></a></span></p>
     <div class="actions" lang="en">
       <a class="primary" href="https://doi.org/10.3406/sotra.1998.1327" rel="noopener">Published version</a>
       <a href="/assets/fulltext/hal-00937155.pdf">Full text (PDF)</a>

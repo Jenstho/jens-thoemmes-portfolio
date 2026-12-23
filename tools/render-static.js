@@ -76,7 +76,7 @@ const meta = pub => {
   add(pub.location, pub.location);
   add(pub.pages, pub.pages);
   add(pub.volume, `Vol. ${pub.volume}`);
-  if (pub.doi) bits.push('<span>•</span>', doiHtml(pub));
+  if (pub.doiOpensText) bits.push('<span>•</span>', doiHtml(pub, t));
   return bits.join('\n            ');
 };
 
@@ -206,6 +206,9 @@ const PAGE_CSS = `
     .actions a.primary { background: var(--primary); border-color: var(--primary); color: var(--bg); font-weight: 600; }
     .box { background: var(--panel); border-radius: 6px; padding: 0.75rem 1rem; overflow-wrap: anywhere; }
     pre.box { font-size: 0.8rem; white-space: pre-wrap; margin-top: 0.75rem; }
+    .doi-read { display: inline-block; background: #15803d; color: #ffffff; font-weight: 600; padding: 0 0.7rem;
+      margin-left: 0.35rem; border-radius: 999px; }
+    a:has(clickandread-btn) .doi-read { display: none; }
     .themes { margin-top: 0.5rem; font-size: 0.9rem; }
     footer { color: var(--muted); font-size: 0.85rem; padding-bottom: 2.5rem; margin-top: 2.5rem; }
 `;
@@ -246,7 +249,7 @@ ${jsonLd(pub)}
   <main>
     <h1>${esc(pub.title)}</h1>
     <p class="authors">${esc(pub.authors)}</p>
-    <p class="source" lang="en">${esc([typeLabel(pub), pub.year, sourceLine(pub)].filter(Boolean).join(' · '))}${pub.doi ? ` · ${doiHtml(pub)}` : ''}</p>
+    <p class="source" lang="en">${esc([typeLabel(pub), pub.year, sourceLine(pub)].filter(Boolean).join(' · '))}${pub.doiOpensText ? ` · ${doiHtml(pub, t)}` : ''}</p>
     <div class="actions" lang="en">
 ${[
     published && `      <a class="primary" href="${esc(published)}"${doiAttribute(pub, published)} rel="noopener">${esc(t.viewPublished)}</a>`,

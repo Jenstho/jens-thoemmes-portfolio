@@ -74,6 +74,9 @@
     .actions a.primary { background: var(--primary); border-color: var(--primary); color: var(--bg); font-weight: 600; }
     .box { background: var(--panel); border-radius: 6px; padding: 0.75rem 1rem; overflow-wrap: anywhere; }
     pre.box { font-size: 0.8rem; white-space: pre-wrap; margin-top: 0.75rem; }
+    .doi-read { display: inline-block; background: #15803d; color: #ffffff; font-weight: 600; padding: 0 0.7rem;
+      margin-left: 0.35rem; border-radius: 999px; }
+    a:has(clickandread-btn) .doi-read { display: none; }
     .themes { margin-top: 0.5rem; font-size: 0.9rem; }
     footer { color: var(--muted); font-size: 0.85rem; padding-bottom: 2.5rem; margin-top: 2.5rem; }
   </style>
@@ -86,7 +89,7 @@
   <main>
     <h1>Temps</h1>
     <p class="authors">Thoemmes, J.</p>
-    <p class="source" lang="en">Book Chapter · 2019 · In: Les zones grises de l'emploi · M.-C. Bureau, A. Corsani, O. Giraud, &amp; F. Rey (Eds.) · Teseo · pp. 523-532 · <span class="publication-doi">DOI: <a href="https://doi.org/10.55778/ts877231984c410" target="_blank" rel="noopener noreferrer">10.55778/ts877231984c410</a></span></p>
+    <p class="source" lang="en">Book Chapter · 2019 · In: Les zones grises de l'emploi · M.-C. Bureau, A. Corsani, O. Giraud, &amp; F. Rey (Eds.) · Teseo · pp. 523-532 · <span class="publication-doi">DOI: <a href="https://doi.org/10.55778/ts877231984c410" target="_blank" rel="noopener noreferrer">10.55778/ts877231984c410 <span class="doi-read">Read</span></a></span></p>
     <div class="actions" lang="en">
       <a class="primary" href="https://doi.org/10.55778/ts877231984c410" rel="noopener">Published version</a>
       <a href="/assets/fulltext/hal-03095607.pdf">Full text (PDF)</a>
